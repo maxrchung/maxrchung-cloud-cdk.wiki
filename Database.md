@@ -1,4 +1,3 @@
-Some notes about the database setup:
 * Some helpful links:
   * https://bobbyhadz.com/blog/aws-cdk-ec2-instance-example
   * https://www.pedroalonso.net/blog/hosting-postgresql-on-a-t4g-graviton2-arm-instance-on-aws-ec2
