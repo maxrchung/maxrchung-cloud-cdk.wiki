@@ -7,4 +7,4 @@
 * I'm not too familiar with VPCs, but I believe using a NAT gateway for private subnets costs money, so I configured everything to just be public.
 * Amazon Linux comes with a utility `amazon-linux-extras` that helps install commonly used applications like Postgres.
 * Need to modify `/var/lib/pgsql/data/postgresql.conf` and `/var/lib/pgsql/data/pg_hba.conf` configuration files.
-* Going to set up a daily cron job to create compressed database dumps that go to an S3 bucket. The S3 bucket will have a lifecycle policy to remove files after 35 days.
+* Going to set up a daily cron job to upload compressed database dumps into an S3 bucket. The S3 bucket will have a lifecycle policy to remove files after 35 days.
