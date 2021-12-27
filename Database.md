@@ -6,5 +6,5 @@
 * Decided to use the cheapest EC2 instance (t4g.nano) to house all my databases. AWS RDS and MongoDB options are too expensive for me. For future projects, I'm planning to use DynamoDB as that's probably the most cost effective.
 * I'm not too familiar with VPCs, but I believe using a NAT gateway for private subnets costs money, so I configured everything to just be public.
 * Amazon Linux comes with a utility `amazon-linux-extras` that helps install commonly used applications like Postgres.
-* Need to modify `/var/lib/pgsql/data/postgresql.conf` and `/var/lib/pgsql/data/pg_hba.conf` configuration files.
+* Needed to modify `/var/lib/pgsql/data/postgresql.conf` and `/var/lib/pgsql/data/pg_hba.conf` configuration files.
 * Going to set up a daily cron job to upload compressed database dumps into an S3 bucket. The S3 bucket will have a lifecycle policy to remove files after 35 days.
