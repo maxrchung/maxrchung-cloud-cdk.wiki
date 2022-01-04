@@ -1,3 +1,4 @@
+Postgres
 * Some helpful links:
   * https://bobbyhadz.com/blog/aws-cdk-ec2-instance-example
   * https://www.pedroalonso.net/blog/hosting-postgresql-on-a-t4g-graviton2-arm-instance-on-aws-ec2
@@ -8,3 +9,7 @@
 * Amazon Linux comes with a utility `amazon-linux-extras` that helps install commonly used applications like Postgres.
 * Needed to modify `/var/lib/pgsql/data/postgresql.conf` and `/var/lib/pgsql/data/pg_hba.conf` configuration files.
 * Going to set up a daily cron job to upload compressed database dumps into an S3 bucket. The S3 bucket will have a lifecycle policy to remove files after 35 days.
+
+Mongo
+* https://docs.mongodb.com/v4.2/tutorial/install-mongodb-on-amazon/
+* There's something messed up with Mongo 4.4 and onward. There's a dependency for mongodb-database-tools, but I don't know how to set to add this package with yum. My solution for now is just to use Mongo 4.2.
