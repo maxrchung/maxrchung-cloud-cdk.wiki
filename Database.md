@@ -15,3 +15,4 @@ Mongo
   * https://docs.mongodb.com/v4.2/tutorial/install-mongodb-on-amazon/
   * https://www.digitalocean.com/community/tutorials/how-to-secure-mongodb-on-ubuntu-18-04
 * There's something messed up with Mongo 4.4 aarch64 and onward. There's a dependency for mongodb-database-tools, but I don't know how to set to add this package with yum. My solution for now is just to use Mongo 4.2.
+* Need to do this step to set mongod as owner of sock file: https://askubuntu.com/a/1103513
