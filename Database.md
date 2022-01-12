@@ -16,3 +16,141 @@ Mongo
   * https://www.digitalocean.com/community/tutorials/how-to-secure-mongodb-on-ubuntu-18-04
 * There's something messed up with Mongo 4.4 aarch64 and onward. There's a dependency for mongodb-database-tools, but I don't know how to set to add this package with yum. My solution for now is just to use Mongo 4.2.
 * Need to do this step to set mongod as owner of sock file: https://askubuntu.com/a/1103513
+
+```bash
+sudo yum update
+
+sudo amazon-linux-extras enable postgresql12
+sudo yum install postgresql-server postgresql-devel
+
+sudo /usr/bin/postgresql-setup --initdb
+sudo systemctl enable postgresql
+
+sudo systemctl start postgresql
+sudo systemctl status postgresql
+
+sudo nano /var/lib/pgsql/data/pg_hba.conf
+sudo su - postgres
+
+createuser --interactive --pwprompt
+user: maxrchung
+password: password
+enter again: password
+superuser: y
+
+createdb -O maxrchung maxrchung-rails
+createdb -O maxrchung functional-vote
+
+Ctrl+D
+
+sudo nano /var/lib/pgsql/data/pg_hba.conf
+
+# TYPE  DATABASE        USER            ADDRESS                 METHOD
+
+# "local" is for Unix domain socket connections only
+local   all             all                                     md5
+# IPv4 local connections:
+host    all             all             0.0.0.0/0               md5
+# IPv6 local connections:
+host    all             all             ::1/128                 md5  
+# Allow replication connections from localhost, by a user with the
+# replication privilege.
+local   replication     all                                     md5 
+host    replication     all             127.0.0.1/32            md5  
+host    replication     all             ::1/128                 md5
+
+sudo nano /var/lib/pgsql/data/postgresql.conf
+
+# - Connection Settings -
+
+listen_addresses = '*'                  # what IP address(es) to listen on;
+                                        # comma-separated list of addresses;
+                                        # defaults to 'localhost'; use '*' for all
+                                        # (change requires restart)
+#port = 5432                            # (change requires restart)
+
+sudo systemctl restart postgresql
+
+# note aarch64
+sudo nano /etc/yum.repos.d/mongodb-org-4.2.repo
+
+[mongodb-org-4.2]
+name=MongoDB Repository
+baseurl=https://repo.mongodb.org/yum/amazon/2/mongodb-org/4.2/aarch64/
+gpgcheck=1
+enabled=1
+gpgkey=https://www.mongodb.org/static/pgp/server-4.2.asc
+
+sudo yum install -y mongodb-org-4.2
+
+# https://askubuntu.com/a/1103513
+sudo chown -R mongod:mongod /var/lib/mongo
+sudo chown mongod:mongod /tmp/mongodb-27017.sock
+
+sudo systemctl start mongod
+
+mongo
+
+show dbs
+
+use admin
+
+db.createUser({
+  user: "maxrchung",
+  pwd: "password",
+  roles: [ { role: "userAdminAnyDatabase", db: "admin" }, "readWriteAnyDatabase" ]
+})
+
+Ctrl+C
+
+sudo nano /etc/mongod.conf
+
+# network interfaces
+net:
+  port: 27017
+  bindIp: 0.0.0.0
+
+security:
+  authorization: "enabled"
+
+sudo systemctl restart mongod
+sudo systemctl status mongod
+
+sudo mkdir /var/git
+sudo chown -R ec2-user:ec2-user /var/git
+sudo git clone https://github.com/maxrchung/database-scripts.git /var/git/database-scripts
+
+sudo yum install git
+
+sudo chmod +x /var/git/database-scripts/*
+sudo nano /etc/cron.daily/backup-maxrchung-rails.sh
+
+#!/bin/bash
+/var/git/database-scripts/backup-postgres.sh -u xxx -p xxx -d xxx
+
+sudo nano /etc/cron.daily/backup-thrustin.sh
+
+#!/bin/bash
+/var/git/database-scripts/backup-mongo.sh -u xxx -password xxx -d xxx
+
+sudo nano /etc/cron.daily/backup-functional-vote.sh
+
+#!/bin/bash
+/var/git/database-scripts/backup-postgres.sh -u xxx -p xxx -d xxx
+
+sudo chmod +x /etc/cron.daily/backup*
+
+aws configure
+
+aws s3 cp s3://maxrchung-database-backup/functional-vote/xxx.dump.bz2 /var/git/functional-vote.dump.bz2
+bzip2 -d functional-vote.dump.bz2
+psql -U functional-vote -d functional-vote < functional-vote.dump
+
+aws s3 cp s3://maxrchung-database-backup/maxrchung-rails/xxx.dump.bz2 /var/git/maxrchung-rails.dump.bz2
+bzip2 -d maxrchung-rails.dump.bz2
+psql -U maxrchung-rails -d maxrchung-rails < maxrchung-rails.dump
+
+aws s3 cp s3://maxrchung-database-backup/thrustin/xxx.dump.bz2 /var/git/thrustin.dump.bz2
+bzip2 -d thrustin.dump.bz2
+mongorestore -d thrustin -u maxrchung -p xxx --authenticationDatabase=admin --archive=thrustin.dump
+```
