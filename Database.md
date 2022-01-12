@@ -146,11 +146,11 @@ aws configure
 
 aws s3 cp s3://maxrchung-database-backup/functional-vote/xxx.dump.bz2 /var/git/functional-vote.dump.bz2
 bzip2 -d functional-vote.dump.bz2
-psql -U functional-vote -d functional-vote < functional-vote.dump
+psql -U maxrchung -d functional-vote < functional-vote.dump
 
 aws s3 cp s3://maxrchung-database-backup/maxrchung-rails/xxx.dump.bz2 /var/git/maxrchung-rails.dump.bz2
 bzip2 -d maxrchung-rails.dump.bz2
-psql -U maxrchung-rails -d maxrchung-rails < maxrchung-rails.dump
+psql -U maxrchung-d maxrchung-rails < maxrchung-rails.dump
 
 aws s3 cp s3://maxrchung-database-backup/thrustin/xxx.dump.bz2 /var/git/thrustin.dump.bz2
 bzip2 -d thrustin.dump.bz2
