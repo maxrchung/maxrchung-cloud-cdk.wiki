@@ -20,31 +20,29 @@ Mongo
 Script:
 
 ```bash
+# Install Postgres
 sudo yum update
-
 sudo amazon-linux-extras enable postgresql12
 sudo yum install postgresql-server postgresql-devel
-
 sudo /usr/bin/postgresql-setup --initdb
 sudo systemctl enable postgresql
-
 sudo systemctl start postgresql
 sudo systemctl status postgresql
 
-sudo nano /var/lib/pgsql/data/pg_hba.conf
+# Create Postgres user
 sudo su - postgres
-
 createuser --interactive --pwprompt
 user: maxrchung
-password: password
-enter again: password
+password: xxx
+enter again: xxx
 superuser: y
 
+# Create Postgres databases
 createdb -O maxrchung maxrchung-rails
 createdb -O maxrchung functional-vote
-
 Ctrl+D
 
+# Edit Postgres configurations
 sudo nano /var/lib/pgsql/data/pg_hba.conf
 
 # TYPE  DATABASE        USER            ADDRESS                 METHOD
@@ -73,7 +71,7 @@ listen_addresses = '*'                  # what IP address(es) to listen on;
 
 sudo systemctl restart postgresql
 
-# note aarch64
+# Update yum with mongo repo, note aarch64
 sudo nano /etc/yum.repos.d/mongodb-org-4.2.repo
 
 [mongodb-org-4.2]
@@ -85,26 +83,12 @@ gpgkey=https://www.mongodb.org/static/pgp/server-4.2.asc
 
 sudo yum install -y mongodb-org-4.2
 
-# https://askubuntu.com/a/1103513
+# Create Mongo user https://askubuntu.com/a/1103513
 sudo chown -R mongod:mongod /var/lib/mongo
 sudo chown mongod:mongod /tmp/mongodb-27017.sock
-
 sudo systemctl start mongod
 
-mongo
-
-show dbs
-
-use admin
-
-db.createUser({
-  user: "maxrchung",
-  pwd: "password",
-  roles: [ { role: "userAdminAnyDatabase", db: "admin" }, "readWriteAnyDatabase" ]
-})
-
-Ctrl+C
-
+# Edit Mongo configuration
 sudo nano /etc/mongod.conf
 
 # network interfaces
@@ -118,6 +102,18 @@ security:
 sudo systemctl restart mongod
 sudo systemctl status mongod
 
+# Sample Mongo commands
+mongo
+show dbs
+use admin
+db.createUser({
+  user: "maxrchung",
+  pwd: "password",
+  roles: [ { role: "userAdminAnyDatabase", db: "admin" }, "readWriteAnyDatabase" ]
+})
+Ctrl+C
+
+# Backup databases, see also database-scripts repo
 sudo mkdir /var/git
 sudo chown -R ec2-user:ec2-user /var/git
 sudo git clone https://github.com/maxrchung/database-scripts.git /var/git/database-scripts
@@ -145,6 +141,7 @@ cd /var/git/database-scripts
 
 sudo chmod +x /etc/cron.daily/backup*
 
+# Restore databases
 aws configure
 
 aws s3 cp s3://maxrchung-database-backup/functional-vote/xxx.dump.bz2 /var/git/functional-vote.dump.bz2
@@ -158,4 +155,4 @@ psql -U maxrchung-d maxrchung-rails < maxrchung-rails.dump
 aws s3 cp s3://maxrchung-database-backup/thrustin/xxx.dump.bz2 /var/git/thrustin.dump.bz2
 bzip2 -d thrustin.dump.bz2
 mongorestore -d thrustin -u maxrchung -p xxx --authenticationDatabase=admin --archive=thrustin.dump
-
+```
