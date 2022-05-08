@@ -155,4 +155,9 @@ psql -U maxrchung-d maxrchung-rails < maxrchung-rails.dump
 aws s3 cp s3://maxrchung-database-backup/thrustin/xxx.dump.bz2 /var/git/thrustin.dump.bz2
 bzip2 -d thrustin.dump.bz2
 mongorestore -d thrustin -u maxrchung -p xxx --authenticationDatabase=admin --archive=thrustin.dump
+
+# Example backup script in /etc/cron.daily
+#!/bin/bash
+cd /var/git/database-scripts
+/var/git/database-scripts/backup-postgres.sh -u ***-p *** -d ***
 ```
