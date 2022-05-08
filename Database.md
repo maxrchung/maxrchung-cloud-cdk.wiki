@@ -128,17 +128,20 @@ sudo chmod +x /var/git/database-scripts/*
 sudo nano /etc/cron.daily/backup-maxrchung-rails.sh
 
 #!/bin/bash
-/var/git/database-scripts/backup-postgres.sh -u xxx -p xxx -d xxx
+cd /var/git/database-scripts
+./backup-postgres.sh -u xxx -p xxx -d xxx
 
 sudo nano /etc/cron.daily/backup-thrustin.sh
 
 #!/bin/bash
-/var/git/database-scripts/backup-mongo.sh -u xxx -password xxx -d xxx
+cd /var/git/database-scripts
+./backup-mongo.sh -u xxx -password xxx -d xxx
 
 sudo nano /etc/cron.daily/backup-functional-vote.sh
 
 #!/bin/bash
-/var/git/database-scripts/backup-postgres.sh -u xxx -p xxx -d xxx
+cd /var/git/database-scripts
+./backup-postgres.sh -u xxx -p xxx -d xxx
 
 sudo chmod +x /etc/cron.daily/backup*
 
@@ -156,8 +159,3 @@ aws s3 cp s3://maxrchung-database-backup/thrustin/xxx.dump.bz2 /var/git/thrustin
 bzip2 -d thrustin.dump.bz2
 mongorestore -d thrustin -u maxrchung -p xxx --authenticationDatabase=admin --archive=thrustin.dump
 
-# Example backup script in /etc/cron.daily
-#!/bin/bash
-cd /var/git/database-scripts
-/var/git/database-scripts/backup-postgres.sh -u ***-p *** -d ***
-```
