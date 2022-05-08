@@ -1,3 +1,4 @@
+## General
 * Decided to use the cheapest EC2 instance `t4g.nano` to house all my databases. AWS RDS and MongoDB options are too expensive for me. For future projects, I'm planning to use DynamoDB as that's probably the most cost effective.
 * I'm not too familiar with VPCs, but I believe using a NAT gateway for private subnets costs money, so I configured everything to just be public.
 
