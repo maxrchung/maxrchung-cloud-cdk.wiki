@@ -1,23 +1,17 @@
-Postgres
-* Links:
+## Links
   * https://bobbyhadz.com/blog/aws-cdk-ec2-instance-example
   * https://www.pedroalonso.net/blog/hosting-postgresql-on-a-t4g-graviton2-arm-instance-on-aws-ec2
   * https://blog.logrocket.com/setting-up-a-remote-postgres-database-server-on-ubuntu-18-04
   * https://ljn.io/posts/rotating-database-backups
+  * https://docs.mongodb.com/v4.2/tutorial/install-mongodb-on-amazon/
+  * https://www.digitalocean.com/community/tutorials/how-to-secure-mongodb-on-ubuntu-18-04
+
+## Postgres
 * Decided to use the cheapest EC2 instance `t4g.nano` to house all my databases. AWS RDS and MongoDB options are too expensive for me. For future projects, I'm planning to use DynamoDB as that's probably the most cost effective.
 * I'm not too familiar with VPCs, but I believe using a NAT gateway for private subnets costs money, so I configured everything to just be public.
 * Amazon Linux comes with a utility `amazon-linux-extras` that helps install commonly used applications like Postgres.
 * Needed to modify `/var/lib/pgsql/data/postgresql.conf` and `/var/lib/pgsql/data/pg_hba.conf` configuration files.
 * Going to set up a daily cron job to upload compressed database dumps into an S3 bucket. The S3 bucket will have a lifecycle policy to remove files after 35 days.
-
-Mongo
-* Links
-  * https://docs.mongodb.com/v4.2/tutorial/install-mongodb-on-amazon/
-  * https://www.digitalocean.com/community/tutorials/how-to-secure-mongodb-on-ubuntu-18-04
-* There's something messed up with Mongo 4.4 aarch64 and onward. There's a dependency for mongodb-database-tools, but I don't know how to set to add this package with yum. My solution for now is just to use Mongo 4.2.
-* Need to do this step to set mongod as owner of sock file: https://askubuntu.com/a/1103513
-
-Script:
 
 ```bash
 # Install Postgres
@@ -70,7 +64,13 @@ listen_addresses = '*'                  # what IP address(es) to listen on;
 #port = 5432                            # (change requires restart)
 
 sudo systemctl restart postgresql
+```
 
+## Mongo
+* There's something messed up with Mongo 4.4 aarch64 and onward. There's a dependency for mongodb-database-tools, but I don't know how to set to add this package with yum. My solution for now is just to use Mongo 4.2.
+* Need to do this step to set mongod as owner of sock file: https://askubuntu.com/a/1103513
+
+```bash
 # Update yum with mongo repo, note aarch64
 sudo nano /etc/yum.repos.d/mongodb-org-4.2.repo
 
@@ -112,8 +112,15 @@ db.createUser({
   roles: [ { role: "userAdminAnyDatabase", db: "admin" }, "readWriteAnyDatabase" ]
 })
 Ctrl+C
+```
 
-# Backup databases, see also database-scripts repo
+## Backup
+* See scripts in https://github.com/maxrchung/database-scripts
+* Saves backup to S3 location
+* S3 location has a 35 day retention policy
+
+```bash
+# Backup databases
 sudo mkdir /var/git
 sudo chown -R ec2-user:ec2-user /var/git
 sudo git clone https://github.com/maxrchung/database-scripts.git /var/git/database-scripts
