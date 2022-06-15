@@ -188,4 +188,7 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 sudo swapon -s
 
+sudo yum install certbot-nginx
+sudo certbot --nginx
+
 ```
