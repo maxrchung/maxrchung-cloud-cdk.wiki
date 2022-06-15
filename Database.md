@@ -167,6 +167,8 @@ mongorestore -d thrustin -u maxrchung -p xxx --authenticationDatabase=admin --ar
 
 ## NGINX
 
+- All of my server-side applications are running as Docker containers. Originally, I used Fargate with Application Load Balancer to run these applications, but this was too costly, running me almost $30 a month. Application Load Balancer by itself was something like $18 per month. I was able to drop this cost significantly by running my own NGINX reverse proxy and directing traffic to Fargate tasks using service discovery.
+
 ```bash
 sudo amazon-linux-extras install nginx1
 sudo systemctl status nginx
