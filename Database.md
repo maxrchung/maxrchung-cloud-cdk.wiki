@@ -164,3 +164,28 @@ aws s3 cp s3://maxrchung-database-backup/thrustin/xxx.dump.bz2 /var/git/thrustin
 bzip2 -d thrustin.dump.bz2
 mongorestore -d thrustin -u maxrchung -p xxx --authenticationDatabase=admin --archive=thrustin.dump
 ```
+
+## NGINX
+
+```bash
+sudo amazon-linux-extras install nginx1
+sudo systemctl status nginx
+sudo systemctl start nginx
+# Start NGINX on boot
+sudo systemctl enable nginx
+
+# Hard link nginx.conf so we can check this into source code
+ln /etc/nginx/nginx.conf /var/git/database-scripts/nginx.conf
+
+# https://aws.amazon.com/premiumsupport/knowledge-center/ec2-memory-swap-file/
+sudo amazon-linux-extras install epel
+# Add swap file, seems like I run out of memory when trying to install certbot
+# This guide uses 4GB, but I limited myself to just 1GB
+# https://aws.amazon.com/premiumsupport/knowledge-center/ec2-memory-swap-file/
+sudo dd if=/dev/zero of=/swapfile bs=128M count=4
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+sudo swapon -s
+
+```
