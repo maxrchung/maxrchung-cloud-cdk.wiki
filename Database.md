@@ -191,4 +191,11 @@ sudo swapon -s
 sudo yum install certbot-nginx
 sudo certbot --nginx
 
+# Note that certbot nginx plugin doesn't support verification for wildcard certificates
+# Wildcard certificates can only be verified with DNS verification
+sudo yum install certbot-dns-route53
+sudo certbot certonly --dns-route53
+
+# Then certs have to be loaded and configured with nginx.conf
+
 ```
