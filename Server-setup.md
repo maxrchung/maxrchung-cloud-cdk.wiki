@@ -199,5 +199,7 @@ sudo yum install certbot-dns-route53
 sudo certbot certonly --dns-route53
 
 # Then certs have to be loaded and configured with nginx.conf
+# NGINX configuration is source controlled in database-scripts (probably should change this name at some point) repository
+sudo ln -fs /var/git/database-scripts/nginx.conf /etc/nginx/nginx.conf
 
 ```
