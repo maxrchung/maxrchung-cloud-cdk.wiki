@@ -1,5 +1,3 @@
-# Cloud setup
-
 How I set up my general cloud architecture for my personal projects.
 
 I'm currently using ECS with Fargate to run containers for all my server services. I want to put all my containers into one task definition and run that on a cheap instance. Fargate allows me to do all that. I haven't explored too much options, but LightSail may be a better option at something like $7 a month if I'm just planning to deploy to one instance. However, I think the CDK support was lacking last time I checked, and I may want to have the luxury to scale up in the future. Oh yeah, that's another one of my wants, making sure to put as much as possible into CDK as I can.
