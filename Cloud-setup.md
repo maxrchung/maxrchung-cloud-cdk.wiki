@@ -22,16 +22,6 @@ I am not using an ALB, though I may if I start to get a lot more traffic. ALB co
 
 Because I'm not using ALB, I don't get as valuable metrics out of the box. Currently I just monitor Amplify requests, Fargate CPU utilization, and Fargate memory utilization.
 
-To reduce costs, I am using ARM CPU instead of x86. You have to specify ARM in the `runtimePlatform` property of the task definition and also build your images with the right platform.
-```typescript
-new ecs.FargateTaskDefinition(this, 'containers-task-definition', {
-  runtimePlatform: {
-    cpuArchitecture: ecs.CpuArchitecture.ARM64, // Cheaper than x86
-    operatingSystemFamily: ecs.OperatingSystemFamily.LINUX
-  }
-})
-```
+I can reduce costs further by using AMD CPU instead of x86. However, I ran into some compatibility issues with containers when trying to do this. I can save a couple bucks by switching, but will need to test and rebuild each container and that can be a hassle.
 
-```bash
-docker build --platform=linux/arm64 -t maxrchung/functional-vote .
-```
+Oh yeah, I'm also using a compute savings plan to save a bit more money. Hope I'll make use of this in 3 years...
