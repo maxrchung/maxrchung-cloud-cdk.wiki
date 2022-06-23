@@ -2,11 +2,13 @@ How I set up my general cloud architecture for my personal projects. Probably su
 
 ## Frontend
 
-All of my static sites are using Amplify. It's been very cheap and I like that I don't have to muck around with S3 or CloudFront.
+All of my static sites are using Amplify. It's been pretty much free, and I like that I don't have to muck around with S3 or CloudFront.
 
 ## Storage
 
-My main site has a lot of static assets. These are stored in S3. For databases, I range from using Postgres, Mongo, to DynamoDB. Managed Postgres and Mongo instances are too expensive to maintain from AWS. I have a stateful EC2 I manually maintain and put Postgres/Mongo on, more info here: https://github.com/maxrchung/maxrchung-cloud-cdk/wiki/Server-setup#nginx
+My main site has a lot of static assets. These are stored in S3.
+
+For databases, I have projects using Postgres, Mongo, and DynamoDB. Managed Postgres and Mongo instances are too expensive to maintain from AWS. I have a stateful EC2 I manually maintain and put Postgres/Mongo on, more info here: https://github.com/maxrchung/maxrchung-cloud-cdk/wiki/Server-setup
 
 ## Backend
 
