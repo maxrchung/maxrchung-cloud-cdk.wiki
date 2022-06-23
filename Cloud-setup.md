@@ -22,6 +22,6 @@ I am not using an ALB, though I may if I start to get a lot more traffic. ALB co
 
 Because I'm not using ALB, I don't get as valuable metrics out of the box. Currently I just monitor Amplify requests, Fargate CPU utilization, and Fargate memory utilization.
 
-I can reduce costs further by using AMD CPU instead of x86. However, I ran into some compatibility issues with containers when trying to do this. I can save a couple bucks by switching, but will need to test and rebuild each container and that can be a hassle.
+I can reduce costs further by using AMD CPU instead of x86. However, I ran into some compatibility issues with containers when trying to do this. I ultimately decided not to do this as I'll have to spend time updating and rebuilding each container, which can be a hassle.
 
 Oh yeah, I'm also using a compute savings plan to save a bit more money. Hope I'll make use of this in 3 years...
